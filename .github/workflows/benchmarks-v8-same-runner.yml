@@ -73,7 +73,7 @@ jobs:
       env:
         FOLDER: ${{ steps.folder.outputs.folder }}
         PASSES: ${{ inputs.passes || '3' }}
-      run: scripts/benchmark_same_runner.sh "$FOLDER"
+      run: bash scripts/benchmark_same_runner.sh "$FOLDER"
 
     - name: Upload results
       if: always()
