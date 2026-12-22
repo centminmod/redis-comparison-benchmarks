@@ -1,0 +1,22 @@
+2         Threads
+100       Connections per thread
+5000      Requests per client
+
+
+ALL STATS
+============================================================================================================================
+Type         Ops/sec     Hits/sec   Misses/sec    Avg. Latency     p50 Latency     p99 Latency   p99.9 Latency       KB/sec 
+----------------------------------------------------------------------------------------------------------------------------
+Sets         3728.37          ---          ---         3.60815         2.35100        13.18300       129.53500      2038.38 
+Gets        55830.31      1446.38     54383.93         3.34069         2.35100        12.41500        18.30300      2899.65 
+Waits           0.00          ---          ---             ---             ---             ---             ---          --- 
+Totals      59558.68      1446.38     54383.93         3.35743         2.35100        12.47900        19.07100      4938.03 
+
+TLS handshakes: 200 full, 0 resumed, 0 failed, 0 unfinished
+TLS repeat attempts: 0 outcomes, 0 successful
+First TLS connection: TLSv1.3, TLS_AES_256_GCM_SHA384, group x25519
+TLS handshake latency (us): p50 139519, p99 258431, p99.9 N/A, max 260078 (200 observations)
+TLS handshake outcomes by elapsed second (nonempty seconds in the 60 s window ending at the last outcome; 0 earlier outcomes omitted; 2 significant histogram digits):
+  +0 s: 200 full, 0 resumed, 0 failed (0 repeat attempts)
+    TLS handshake latency (us): p50 140287, p99 259071, p99.9 N/A, max 260078 (200 observations)
+    TLS reconnect latency (us): p50 N/A, p99 N/A, p99.9 N/A, max N/A (0 observations)

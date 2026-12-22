@@ -1,0 +1,721 @@
+{
+    "test_name": "WordPress Object Cache Test - Raw Iterations",
+    "timestamp": "2026-12-22T05:06:03+00:00",
+    "test_iterations": 5,
+    "iteration_pause_ms": 500,
+    "thread_variant": "3",
+    "thread_config": {
+        "redis_io_threads": 3,
+        "keydb_server_threads": 3,
+        "dragonfly_proactor_threads": 3,
+        "valkey_io_threads": 3
+    },
+    "statistical_methodology": {
+        "iterations_per_test": 5,
+        "pause_between_iterations_ms": 500,
+        "quality_thresholds": {
+            "excellent": 0.02,
+            "good": 0.05,
+            "fair": 0.1
+        },
+        "confidence_level": 0.95
+    },
+    "databases": {
+        "Redis_NonTLS": {
+            "database": "Redis",
+            "tls": false,
+            "port": 6379,
+            "thread_config": {
+                "io_threads": 3
+            },
+            "measurement_quality": "excellent",
+            "coefficient_of_variation": 0.0160595687928328,
+            "confidence_interval_95": {
+                "lower": 13711.43262807252,
+                "upper": 14269.295359939237,
+                "margin_error": 278.9313659333588
+            },
+            "iterations": [
+                {
+                    "iteration": 1,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 7.218641042709351,
+                    "ops_per_sec": 13853.022945502677,
+                    "avg_latency": 0.07168068408966065,
+                    "p95_latency": 0.12803077697753906,
+                    "p99_latency": 0.14901161193847656,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:01:36+00:00"
+                },
+                {
+                    "iteration": 2,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 7.227321147918701,
+                    "ops_per_sec": 13836.385287624538,
+                    "avg_latency": 0.07176499128341675,
+                    "p95_latency": 0.1289844512939453,
+                    "p99_latency": 0.1499652862548828,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:01:44+00:00"
+                },
+                {
+                    "iteration": 3,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 7.133198022842407,
+                    "ops_per_sec": 14018.957511031274,
+                    "avg_latency": 0.07082681894302369,
+                    "p95_latency": 0.1277923583984375,
+                    "p99_latency": 0.14710426330566406,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:01:51+00:00"
+                },
+                {
+                    "iteration": 4,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 7.20839786529541,
+                    "ops_per_sec": 13872.70817575798,
+                    "avg_latency": 0.07157624483108521,
+                    "p95_latency": 0.12803077697753906,
+                    "p99_latency": 0.1480579376220703,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:01:59+00:00"
+                },
+                {
+                    "iteration": 5,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.95858097076416,
+                    "ops_per_sec": 14370.746050112923,
+                    "avg_latency": 0.06908243179321288,
+                    "p95_latency": 0.12302398681640625,
+                    "p99_latency": 0.1430511474609375,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:02:07+00:00"
+                }
+            ]
+        },
+        "Redis_TLS": {
+            "database": "Redis",
+            "tls": true,
+            "port": 6390,
+            "thread_config": {
+                "io_threads": 3
+            },
+            "measurement_quality": "good",
+            "coefficient_of_variation": 0.029187689303104638,
+            "confidence_interval_95": {
+                "lower": 11123.67976424429,
+                "upper": 11960.133103402011,
+                "margin_error": 418.22666957885997
+            },
+            "iterations": [
+                {
+                    "iteration": 1,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 8.786495923995972,
+                    "ops_per_sec": 11381.101279168572,
+                    "avg_latency": 0.08725959777832032,
+                    "p95_latency": 0.15616416931152344,
+                    "p99_latency": 0.186920166015625,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:02:16+00:00"
+                },
+                {
+                    "iteration": 2,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 8.703092098236084,
+                    "ops_per_sec": 11490.16911130559,
+                    "avg_latency": 0.08643329858779908,
+                    "p95_latency": 0.15497207641601562,
+                    "p99_latency": 0.186920166015625,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:02:25+00:00"
+                },
+                {
+                    "iteration": 3,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 8.950227975845337,
+                    "ops_per_sec": 11172.899759634909,
+                    "avg_latency": 0.0888687539100647,
+                    "p95_latency": 0.16498565673828125,
+                    "p99_latency": 0.19002914428710438,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:02:34+00:00"
+                },
+                {
+                    "iteration": 4,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 8.629935026168823,
+                    "ops_per_sec": 11587.57275654647,
+                    "avg_latency": 0.08569367170333862,
+                    "p95_latency": 0.15306472778320312,
+                    "p99_latency": 0.18310546875,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:02:44+00:00"
+                },
+                {
+                    "iteration": 5,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 8.279660940170288,
+                    "ops_per_sec": 12077.789262460221,
+                    "avg_latency": 0.08219218492507935,
+                    "p95_latency": 0.14495849609375,
+                    "p99_latency": 0.17595291137695312,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:02:52+00:00"
+                }
+            ]
+        },
+        "KeyDB_NonTLS": {
+            "database": "KeyDB",
+            "tls": false,
+            "port": 6380,
+            "thread_config": {
+                "server_threads": 3
+            },
+            "measurement_quality": "excellent",
+            "coefficient_of_variation": 0.008573424012909971,
+            "confidence_interval_95": {
+                "lower": 20217.489260291277,
+                "upper": 20652.493223995578,
+                "margin_error": 217.5019818521517
+            },
+            "iterations": [
+                {
+                    "iteration": 1,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.953758955001831,
+                    "ops_per_sec": 20186.690734927583,
+                    "avg_latency": 0.04905983924865723,
+                    "p95_latency": 0.08702278137207031,
+                    "p99_latency": 0.10395050048828125,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:02:57+00:00"
+                },
+                {
+                    "iteration": 2,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.911838054656982,
+                    "ops_per_sec": 20358.97741074517,
+                    "avg_latency": 0.04864418268203735,
+                    "p95_latency": 0.08606910705566406,
+                    "p99_latency": 0.10395050048828125,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:03+00:00"
+                },
+                {
+                    "iteration": 3,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.859376907348633,
+                    "ops_per_sec": 20578.77005769488,
+                    "avg_latency": 0.048124425411224366,
+                    "p95_latency": 0.08511543273925781,
+                    "p99_latency": 0.102996826171875,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:08+00:00"
+                },
+                {
+                    "iteration": 4,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.849398136138916,
+                    "ops_per_sec": 20621.11569161031,
+                    "avg_latency": 0.04801742315292359,
+                    "p95_latency": 0.08487701416015625,
+                    "p99_latency": 0.10204315185546875,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:14+00:00"
+                },
+                {
+                    "iteration": 5,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.8949058055877686,
+                    "ops_per_sec": 20429.402315739197,
+                    "avg_latency": 0.04845984220504761,
+                    "p95_latency": 0.08606910705566406,
+                    "p99_latency": 0.1049041748046875,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:19+00:00"
+                }
+            ]
+        },
+        "KeyDB_TLS": {
+            "database": "KeyDB",
+            "tls": true,
+            "port": 6391,
+            "thread_config": {
+                "server_threads": 3
+            },
+            "measurement_quality": "excellent",
+            "coefficient_of_variation": 0.013503916114304888,
+            "confidence_interval_95": {
+                "lower": 16415.96095322816,
+                "upper": 16975.761099787356,
+                "margin_error": 279.90007327959876
+            },
+            "iterations": [
+                {
+                    "iteration": 1,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.067042112350464,
+                    "ops_per_sec": 16482.496437008987,
+                    "avg_latency": 0.06014972686767578,
+                    "p95_latency": 0.11014938354492188,
+                    "p99_latency": 0.12993812561035156,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:25+00:00"
+                },
+                {
+                    "iteration": 2,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.075789928436279,
+                    "ops_per_sec": 16458.765226884156,
+                    "avg_latency": 0.06024327039718628,
+                    "p95_latency": 0.10895729064941406,
+                    "p99_latency": 0.13017654418945312,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:32+00:00"
+                },
+                {
+                    "iteration": 3,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 5.954643964767456,
+                    "ops_per_sec": 16793.61530121394,
+                    "avg_latency": 0.05904561996459961,
+                    "p95_latency": 0.10800361633300781,
+                    "p99_latency": 0.1270771026611328,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:39+00:00"
+                },
+                {
+                    "iteration": 4,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 5.970119953155518,
+                    "ops_per_sec": 16750.08220683151,
+                    "avg_latency": 0.059199788570404054,
+                    "p95_latency": 0.10609626770019531,
+                    "p99_latency": 0.12612342834472656,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:45+00:00"
+                },
+                {
+                    "iteration": 5,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 5.884310007095337,
+                    "ops_per_sec": 16994.345960600203,
+                    "avg_latency": 0.05833502769470215,
+                    "p95_latency": 0.1049041748046875,
+                    "p99_latency": 0.12493133544921875,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:51+00:00"
+                }
+            ]
+        },
+        "Dragonfly_NonTLS": {
+            "database": "Dragonfly",
+            "tls": false,
+            "port": 6381,
+            "thread_config": {
+                "proactor_threads": 3
+            },
+            "measurement_quality": "excellent",
+            "coefficient_of_variation": 0.011223310933686207,
+            "confidence_interval_95": {
+                "lower": 15927.35066375859,
+                "upper": 16377.464869888687,
+                "margin_error": 225.05710306504872
+            },
+            "iterations": [
+                {
+                    "iteration": 1,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.148079872131348,
+                    "ops_per_sec": 16265.240868663783,
+                    "avg_latency": 0.06102688074111939,
+                    "p95_latency": 0.11897087097167969,
+                    "p99_latency": 0.14090538024902344,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:03:58+00:00"
+                },
+                {
+                    "iteration": 2,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.17615818977356,
+                    "ops_per_sec": 16191.295126730936,
+                    "avg_latency": 0.061297636032104495,
+                    "p95_latency": 0.11897087097167969,
+                    "p99_latency": 0.1430511474609375,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:04:04+00:00"
+                },
+                {
+                    "iteration": 3,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.220896005630493,
+                    "ops_per_sec": 16074.85479736209,
+                    "avg_latency": 0.06173168182373047,
+                    "p95_latency": 0.11992454528808594,
+                    "p99_latency": 0.14209747314453125,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:04:11+00:00"
+                },
+                {
+                    "iteration": 4,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.116887807846069,
+                    "ops_per_sec": 16348.182791865338,
+                    "avg_latency": 0.06070071458816528,
+                    "p95_latency": 0.11801719665527344,
+                    "p99_latency": 0.14090538024902344,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:04:18+00:00"
+                },
+                {
+                    "iteration": 5,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.2962517738342285,
+                    "ops_per_sec": 15882.46524949605,
+                    "avg_latency": 0.06249136924743652,
+                    "p95_latency": 0.12087821960449219,
+                    "p99_latency": 0.14591217041015625,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:04:25+00:00"
+                }
+            ]
+        },
+        "Dragonfly_TLS": {
+            "database": "Dragonfly",
+            "tls": true,
+            "port": 6392,
+            "thread_config": {
+                "proactor_threads": 3
+            },
+            "measurement_quality": "excellent",
+            "coefficient_of_variation": 0.006388398626581002,
+            "confidence_interval_95": {
+                "lower": 13128.637255611275,
+                "upper": 13338.547783550477,
+                "margin_error": 104.95526396960038
+            },
+            "iterations": [
+                {
+                    "iteration": 1,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 7.641034841537476,
+                    "ops_per_sec": 13087.232563891659,
+                    "avg_latency": 0.07590525388717652,
+                    "p95_latency": 0.1430511474609375,
+                    "p99_latency": 0.1780986785888672,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:04:32+00:00"
+                },
+                {
+                    "iteration": 2,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 7.516063928604126,
+                    "ops_per_sec": 13304.836274665891,
+                    "avg_latency": 0.07464888334274292,
+                    "p95_latency": 0.1399517059326172,
+                    "p99_latency": 0.17499923706054688,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:04:40+00:00"
+                },
+                {
+                    "iteration": 3,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 7.538593053817749,
+                    "ops_per_sec": 13265.07470108859,
+                    "avg_latency": 0.07488992691040039,
+                    "p95_latency": 0.14090538024902344,
+                    "p99_latency": 0.17499923706054688,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:04:49+00:00"
+                },
+                {
+                    "iteration": 4,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 7.539180040359497,
+                    "ops_per_sec": 13264.041907033648,
+                    "avg_latency": 0.07487606525421142,
+                    "p95_latency": 0.1399517059326172,
+                    "p99_latency": 0.1761913299560547,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:04:57+00:00"
+                },
+                {
+                    "iteration": 5,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 7.54900598526001,
+                    "ops_per_sec": 13246.777151224594,
+                    "avg_latency": 0.0749623441696167,
+                    "p95_latency": 0.13899803161621094,
+                    "p99_latency": 0.17714500427246094,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:05+00:00"
+                }
+            ]
+        },
+        "Valkey_NonTLS": {
+            "database": "Valkey",
+            "tls": false,
+            "port": 6382,
+            "thread_config": {
+                "io_threads": 3
+            },
+            "measurement_quality": "excellent",
+            "coefficient_of_variation": 0.018692546113703124,
+            "confidence_interval_95": {
+                "lower": 21492.607106943917,
+                "upper": 22513.826597441872,
+                "margin_error": 510.6097452489779
+            },
+            "iterations": [
+                {
+                    "iteration": 1,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.457955837249756,
+                    "ops_per_sec": 22431.805888344767,
+                    "avg_latency": 0.04414891004562378,
+                    "p95_latency": 0.07796287536621094,
+                    "p99_latency": 0.09298324584960938,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:09+00:00"
+                },
+                {
+                    "iteration": 2,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.47406005859375,
+                    "ops_per_sec": 22351.06339440405,
+                    "avg_latency": 0.04431031465530395,
+                    "p95_latency": 0.07891654968261719,
+                    "p99_latency": 0.09393692016601562,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:14+00:00"
+                },
+                {
+                    "iteration": 3,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.664896011352539,
+                    "ops_per_sec": 21436.705074805304,
+                    "avg_latency": 0.04621117115020752,
+                    "p95_latency": 0.0820159912109375,
+                    "p99_latency": 0.09799003601074219,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:19+00:00"
+                },
+                {
+                    "iteration": 4,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.591825008392334,
+                    "ops_per_sec": 21777.833392438333,
+                    "avg_latency": 0.04548277378082275,
+                    "p95_latency": 0.08082389831542969,
+                    "p99_latency": 0.09679794311523438,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:25+00:00"
+                },
+                {
+                    "iteration": 5,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 4.5415990352630615,
+                    "ops_per_sec": 22018.67651097203,
+                    "avg_latency": 0.04498934030532837,
+                    "p95_latency": 0.080108642578125,
+                    "p99_latency": 0.09584426879882812,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:30+00:00"
+                }
+            ]
+        },
+        "Valkey_TLS": {
+            "database": "Valkey",
+            "tls": true,
+            "port": 6393,
+            "thread_config": {
+                "io_threads": 3
+            },
+            "measurement_quality": "excellent",
+            "coefficient_of_variation": 0.011509410798170463,
+            "confidence_interval_95": {
+                "lower": 16002.521336951271,
+                "upper": 16466.45528341974,
+                "margin_error": 231.96697323423282
+            },
+            "iterations": [
+                {
+                    "iteration": 1,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.284482002258301,
+                    "ops_per_sec": 15912.21041989864,
+                    "avg_latency": 0.062346849441528324,
+                    "p95_latency": 0.10895729064941406,
+                    "p99_latency": 0.12993812561035156,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:36+00:00"
+                },
+                {
+                    "iteration": 2,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.122874975204468,
+                    "ops_per_sec": 16332.19695077321,
+                    "avg_latency": 0.0607326078414917,
+                    "p95_latency": 0.10800361633300781,
+                    "p99_latency": 0.1289844512939453,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:43+00:00"
+                },
+                {
+                    "iteration": 3,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.158978223800659,
+                    "ops_per_sec": 16236.459420096919,
+                    "avg_latency": 0.06108861207962036,
+                    "p95_latency": 0.10895729064941406,
+                    "p99_latency": 0.13017654418945312,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:49+00:00"
+                },
+                {
+                    "iteration": 4,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.127919912338257,
+                    "ops_per_sec": 16318.751130975954,
+                    "avg_latency": 0.060780889987945556,
+                    "p95_latency": 0.10800361633300781,
+                    "p99_latency": 0.12922286987304688,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:05:56+00:00"
+                },
+                {
+                    "iteration": 5,
+                    "operations": 100000,
+                    "errors": 0,
+                    "duration": 6.1076819896698,
+                    "ops_per_sec": 16372.823629182814,
+                    "avg_latency": 0.060571508407592775,
+                    "p95_latency": 0.10800361633300781,
+                    "p99_latency": 0.1289844512939453,
+                    "error_rate": 0,
+                    "latency_samples": 100000,
+                    "read_write_ratio_actual": 70,
+                    "iteration_timestamp": "2026-12-22T05:06:03+00:00"
+                }
+            ]
+        }
+    }
+}
