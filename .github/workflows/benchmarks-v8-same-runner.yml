@@ -1,0 +1,110 @@
+name: v8 Same-Runner Benchmark Redis vs KeyDB vs Dragonfly vs Valkey
+
+# Runs every server thread count in one job, so all results come from the same CPU.
+# v7 uses a matrix, and GitHub can give each matrix job a different CPU.
+on:
+  workflow_dispatch:
+    inputs:
+      passes:
+        description: 'Memtier passes per test (the median is reported)'
+        default: '3'
+        type: string
+  push:
+    branches: ['bench/**']
+    paths: ['.github/workflows/benchmarks-v8-same-runner.yml', 'scripts/benchmark_same_runner.sh']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v8-same-runner-${{ github.ref }}
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      folder: ${{ steps.folder.outputs.folder }}
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v5
+      with:
+        persist-credentials: false
+
+    - name: Set results folder
+      id: folder
+      env:
+        RUN: ${{ github.run_number }}
+        ATTEMPT: ${{ github.run_attempt }}
+      run: |
+        folder="results/benchmarks-v8-host-$(date -u +%b%-d-%Y | tr '[:upper:]' '[:lower:]')-run$RUN"
+        if [ "$ATTEMPT" -gt 1 ]; then folder="$folder-attempt$ATTEMPT"; fi
+        echo "folder=$folder" >> "$GITHUB_OUTPUT"
+        lscpu
+
+    - name: Set up PHP with PhpRedis
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+      with:
+        php-version: '8.4'
+        extensions: redis, json, openssl
+        coverage: none
+
+    - name: Install memtier_benchmark and chart packages
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential autoconf automake libpcre3-dev libevent-dev pkg-config zlib1g-dev libssl-dev
+        git clone --depth 1 --branch 2.6.2 https://github.com/redis/memtier_benchmark.git "$RUNNER_TEMP/memtier"
+        cd "$RUNNER_TEMP/memtier"
+        autoreconf -ivf
+        ./configure
+        make -j4
+        sudo make install
+        python3 -m pip install --break-system-packages pandas matplotlib seaborn numpy
+
+    - name: Generate TLS certificates
+      run: |
+        openssl req -x509 -newkey rsa:2048 -nodes -days 365 -keyout ca.key -out ca.crt -subj "/CN=CA"
+        openssl req -newkey rsa:2048 -nodes -keyout test.key -out test.csr -subj "/CN=localhost"
+        openssl x509 -req -in test.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out test.crt -days 365
+        openssl req -newkey rsa:2048 -nodes -keyout client_priv.pem -out client.csr -subj "/CN=test.server.com"
+        openssl x509 -req -in client.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out client_cert.pem -days 365
+
+    - name: Run benchmarks for every server thread count
+      env:
+        FOLDER: ${{ steps.folder.outputs.folder }}
+        PASSES: ${{ inputs.passes || '3' }}
+      run: scripts/benchmark_same_runner.sh "$FOLDER"
+
+    - name: Upload results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: benchmark_v8_results
+        path: ${{ steps.folder.outputs.folder }}
+
+  commit-results:
+    needs: benchmark
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # pushes the result folder; runs no third-party actions
+    env:
+      FOLDER: ${{ needs.benchmark.outputs.folder }}
+      REF_NAME: ${{ github.ref_name }}
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v5
+
+    - name: Download results
+      uses: actions/download-artifact@v5
+      with:
+        name: benchmark_v8_results
+        path: ${{ env.FOLDER }}
+
+    - name: Commit results
+      run: |
+        git config user.name "GitHub Action"
+        git config user.email "action@github.com"
+        git add "$FOLDER"
+        git commit -m "Add v8 same-runner benchmark results from run #${{ github.run_number }}"
+        git pull --rebase origin "$REF_NAME"
+        git push origin "HEAD:$REF_NAME"
