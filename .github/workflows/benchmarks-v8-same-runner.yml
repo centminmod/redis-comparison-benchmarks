@@ -9,9 +9,6 @@ on:
         description: 'Memtier passes per test (the median is reported)'
         default: '3'
         type: string
-  push:
-    branches: ['bench/**']
-    paths: ['.github/workflows/benchmarks-v8-same-runner.yml', 'scripts/benchmark_same_runner.sh']
 
 permissions:
   contents: read
