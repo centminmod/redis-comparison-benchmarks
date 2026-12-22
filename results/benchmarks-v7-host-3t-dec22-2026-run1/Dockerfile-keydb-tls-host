@@ -1,0 +1,22 @@
+# KeyDB 6.3.4: no multi-arch version tag is published, so pin the digest
+FROM eqalpha/keydb:latest@sha256:6537505c42355ca1f571276bddf83f5b750f760f07b2a185a676481791e388ac
+
+# Create directory for TLS certificates
+RUN mkdir -p /tls
+
+# Copy the KeyDB configuration file
+COPY keydb-tls.conf /etc/keydb/keydb.conf
+COPY test.crt /tls/test.crt
+COPY test.key /tls/test.key
+COPY ca.crt /tls/ca.crt
+
+# Ensure correct permissions (if necessary)
+RUN chown -R keydb:keydb /tls
+RUN chmod -R 0644 /tls
+RUN chmod 0600 /tls/test.key
+RUN chmod 0755 /tls
+
+# Expose the default KeyDB port (same as Redis)
+EXPOSE 6391
+
+CMD [ "keydb-server", "/etc/keydb/keydb.conf" ]

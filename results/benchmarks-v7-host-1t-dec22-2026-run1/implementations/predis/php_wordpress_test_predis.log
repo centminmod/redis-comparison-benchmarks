@@ -1,0 +1,7 @@
+PHP Warning:  require_once(/home/runner/work/redis-comparison-benchmarks/redis-comparison-benchmarks/tests/php/vendor/autoload.php): Failed to open stream: No such file or directory in /home/runner/work/redis-comparison-benchmarks/redis-comparison-benchmarks/tests/php/RedisTestBase-predis.php on line 22
+PHP Fatal error:  Uncaught Error: Failed opening required '/home/runner/work/redis-comparison-benchmarks/redis-comparison-benchmarks/tests/php/vendor/autoload.php' (include_path='.:/usr/share/php') in /home/runner/work/redis-comparison-benchmarks/redis-comparison-benchmarks/tests/php/RedisTestBase-predis.php:22
+Stack trace:
+#0 /home/runner/work/redis-comparison-benchmarks/redis-comparison-benchmarks/tests/php/wp_object_cache_test_predis.php(15): require_once()
+#1 /home/runner/work/redis-comparison-benchmarks/redis-comparison-benchmarks/tests/php/wp_object_cache_test_predis_configured.php(14): require_once('...')
+#2 {main}
+  thrown in /home/runner/work/redis-comparison-benchmarks/redis-comparison-benchmarks/tests/php/RedisTestBase-predis.php on line 22

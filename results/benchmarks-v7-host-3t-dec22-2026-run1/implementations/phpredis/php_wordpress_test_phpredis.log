@@ -1,0 +1,580 @@
+Loaded configuration from test_config.php
+Configuration: {
+    "duration": 10,
+    "implementation": "phpredis",
+    "test_iterations": 5,
+    "iteration_pause_ms": 500,
+    "save_raw_results": true,
+    "output_dir": ".\/benchmarklogs-3t",
+    "test_tls": true,
+    "flush_before_test": true,
+    "debug": false,
+    "thread_variant": "3",
+    "thread_config": {
+        "redis_io_threads": 3,
+        "keydb_server_threads": 3,
+        "dragonfly_proactor_threads": 3,
+        "valkey_io_threads": 3
+    },
+    "databases": {
+        "Redis": {
+            "host": "127.0.0.1",
+            "port": 6379,
+            "tls_port": 6390,
+            "io_threads": 3
+        },
+        "KeyDB": {
+            "host": "127.0.0.1",
+            "port": 6380,
+            "tls_port": 6391,
+            "server_threads": 3
+        },
+        "Dragonfly": {
+            "host": "127.0.0.1",
+            "port": 6381,
+            "tls_port": 6392,
+            "proactor_threads": 3
+        },
+        "Valkey": {
+            "host": "127.0.0.1",
+            "port": 6382,
+            "tls_port": 6393,
+            "io_threads": 3
+        }
+    }
+}
+
+Starting WordPress Object Cache Test...
+Timestamp: 2026-12-22 03:16:23 UTC
+Redis Extension Version: 6.3.0
+Enhanced Testing Configuration:
+- Iterations per test: 5
+- Iteration pause: 500ms
+- Statistical analysis: Enabled
+- Raw data logging: Enabled
+Thread Variant: 3
+Thread Configuration:
+  redis_io_threads: 3 threads
+  keydb_server_threads: 3 threads
+  dragonfly_proactor_threads: 3 threads
+  valkey_io_threads: 3 threads
+TLS Certificates: Found and validated
+
+Checking TLS readiness...
+  Redis: TLS port accessible ✓
+  KeyDB: TLS port accessible ✓
+  Dragonfly: TLS port accessible ✓
+  Valkey: TLS port accessible ✓
+
+TLS testing will be attempted for: Redis, KeyDB, Dragonfly, Valkey
+============================================================
+Testing Redis...
+  Configuration: IO Threads: 3
+  Running 5 iterations for Redis (non-TLS)...
+  Initial keys in database: 0
+  Flushing database before test...
+  Database flushed in 1.23ms. Keys remaining: 0
+    Iteration 1/5... 10170 ops/sec, 0.097ms latency
+    Iteration 2/5... 10191 ops/sec, 0.097ms latency
+    Iteration 3/5... 10302 ops/sec, 0.096ms latency
+    Iteration 4/5... 10372 ops/sec, 0.096ms latency
+    Iteration 5/5... 10512 ops/sec, 0.094ms latency
+  Redis (non-TLS): 10309.38±139.92 ops/sec (CV: 1.4%), 0.096±0.001ms latency, Quality: excellent
+  Final keys in database: 189705
+🔐 Attempting TLS connection to Redis at 127.0.0.1:6390
+  Using custom port scheme: Redis=6390, KeyDB=6391, Dragonfly=6392, Valkey=6393
+  📡 Method 1: Using tls:// scheme with custom port 6390...
+  ✅ TLS connection successful with tls://localhost:6390
+  🧪 Testing basic command over TLS...
+  ✅ PING successful over TLS
+  Running 5 iterations for Redis (TLS)...
+  Initial keys in database: 0
+  Flushing database before test...
+  Database flushed in 0.59ms. Keys remaining: 0
+    Iteration 1/5... 8110 ops/sec, 0.122ms latency
+    Iteration 2/5... 8132 ops/sec, 0.122ms latency
+    Iteration 3/5... 8285 ops/sec, 0.120ms latency
+    Iteration 4/5... 8217 ops/sec, 0.121ms latency
+    Iteration 5/5... 8277 ops/sec, 0.120ms latency
+  Redis (TLS): 8203.97±80.81 ops/sec (CV: 1.0%), 0.121±0.001ms latency, Quality: excellent
+  Final keys in database: 160206
+
+Testing KeyDB...
+  Configuration: Server Threads: 3
+  Running 5 iterations for KeyDB (non-TLS)...
+  Initial keys in database: 0
+  Flushing database before test...
+  Database flushed in 0.10ms. Keys remaining: 0
+    Iteration 1/5... 13310 ops/sec, 0.074ms latency
+    Iteration 2/5... 13307 ops/sec, 0.074ms latency
+    Iteration 3/5... 13377 ops/sec, 0.074ms latency
+    Iteration 4/5... 13512 ops/sec, 0.073ms latency
+    Iteration 5/5... 13607 ops/sec, 0.073ms latency
+  KeyDB (non-TLS): 13422.68±132.27 ops/sec (CV: 1.0%), 0.074±0.001ms latency, Quality: excellent
+  Final keys in database: 189744
+🔐 Attempting TLS connection to KeyDB at 127.0.0.1:6391
+  Using custom port scheme: Redis=6390, KeyDB=6391, Dragonfly=6392, Valkey=6393
+  📡 Method 1: Using tls:// scheme with custom port 6391...
+  ✅ TLS connection successful with tls://localhost:6391
+  🧪 Testing basic command over TLS...
+  ✅ PING successful over TLS
+  Running 5 iterations for KeyDB (TLS)...
+  Initial keys in database: 0
+  Flushing database before test...
+  Database flushed in 0.28ms. Keys remaining: 0
+    Iteration 1/5... 10497 ops/sec, 0.094ms latency
+    Iteration 2/5... 10661 ops/sec, 0.093ms latency
+    Iteration 3/5... 10683 ops/sec, 0.093ms latency
+    Iteration 4/5... 10730 ops/sec, 0.092ms latency
+    Iteration 5/5... 10712 ops/sec, 0.093ms latency
+  KeyDB (TLS): 10656.45±92.90 ops/sec (CV: 0.9%), 0.093±0.001ms latency, Quality: excellent
+  Final keys in database: 189252
+
+Testing Dragonfly...
+  Configuration: Proactor Threads: 3
+  Running 5 iterations for Dragonfly (non-TLS)...
+  Initial keys in database: 0
+  Flushing database before test...
+  Database flushed in 0.80ms. Keys remaining: 0
+    Iteration 1/5... 10905 ops/sec, 0.091ms latency
+    Iteration 2/5... 10836 ops/sec, 0.091ms latency
+    Iteration 3/5... 10835 ops/sec, 0.091ms latency
+    Iteration 4/5... 10984 ops/sec, 0.090ms latency
+    Iteration 5/5... 11009 ops/sec, 0.090ms latency
+  Dragonfly (non-TLS): 10913.84±81.23 ops/sec (CV: 0.7%), 0.091±0.001ms latency, Quality: excellent
+  Final keys in database: 189532
+🔐 Attempting TLS connection to Dragonfly at 127.0.0.1:6392
+  Using custom port scheme: Redis=6390, KeyDB=6391, Dragonfly=6392, Valkey=6393
+  📡 Method 1: Using tls:// scheme with custom port 6392...
+  ✅ TLS connection successful with tls://localhost:6392
+  🔐 Authenticating to Dragonfly with password...
+  ✅ Authentication successful to Dragonfly
+  🧪 Testing basic command over TLS...
+  ✅ PING successful over TLS
+  Running 5 iterations for Dragonfly (TLS)...
+  Initial keys in database: 233327
+  Flushing database before test...
+  Database flushed in 21.98ms. Keys remaining: 0
+    Iteration 1/5... 8511 ops/sec, 0.117ms latency
+    Iteration 2/5... 8688 ops/sec, 0.114ms latency
+    Iteration 3/5... 8656 ops/sec, 0.115ms latency
+    Iteration 4/5... 8827 ops/sec, 0.112ms latency
+    Iteration 5/5... 8695 ops/sec, 0.114ms latency
+  Dragonfly (TLS): 8675.51±112.66 ops/sec (CV: 1.3%), 0.114±0.001ms latency, Quality: excellent
+  Final keys in database: 168775
+
+Testing Valkey...
+  Configuration: IO Threads: 3
+  Running 5 iterations for Valkey (non-TLS)...
+  Initial keys in database: 0
+  Flushing database before test...
+  Database flushed in 0.07ms. Keys remaining: 0
+    Iteration 1/5... 15036 ops/sec, 0.066ms latency
+    Iteration 2/5... 15102 ops/sec, 0.065ms latency
+    Iteration 3/5... 15078 ops/sec, 0.066ms latency
+    Iteration 4/5... 15430 ops/sec, 0.064ms latency
+    Iteration 5/5... 15466 ops/sec, 0.064ms latency
+  Valkey (non-TLS): 15222.19±207.65 ops/sec (CV: 1.4%), 0.065±0.001ms latency, Quality: excellent
+  Final keys in database: 190184
+🔐 Attempting TLS connection to Valkey at 127.0.0.1:6393
+  Using custom port scheme: Redis=6390, KeyDB=6391, Dragonfly=6392, Valkey=6393
+  📡 Method 1: Using tls:// scheme with custom port 6393...
+  ✅ TLS connection successful with tls://localhost:6393
+  🧪 Testing basic command over TLS...
+  ✅ PING successful over TLS
+  Running 5 iterations for Valkey (TLS)...
+  Initial keys in database: 0
+  Flushing database before test...
+  Database flushed in 0.09ms. Keys remaining: 0
+    Iteration 1/5... 11143 ops/sec, 0.089ms latency
+    Iteration 2/5... 11396 ops/sec, 0.087ms latency
+    Iteration 3/5... 11514 ops/sec, 0.086ms latency
+    Iteration 4/5... 11632 ops/sec, 0.085ms latency
+    Iteration 5/5... 11570 ops/sec, 0.086ms latency
+  Valkey (TLS): 11451.03±192.52 ops/sec (CV: 1.7%), 0.086±0.001ms latency, Quality: excellent
+  Final keys in database: 190725
+
+Enhanced results saved:
+  CSV: ./benchmarklogs-3t/wordpress_object_cache_test.csv
+  JSON: ./benchmarklogs-3t/wordpress_object_cache_test.json
+  Markdown: ./benchmarklogs-3t/wordpress_object_cache_test.md
+  Raw Data: ./benchmarklogs-3t/wordpress_object_cache_test_raw.json
+============================================================
+Enhanced test suite completed!
+Total execution time: 372.99 seconds
+Total tests run: 8
+Statistical iterations per test: 5
+Results saved to ./benchmarklogs-3t/
+
+====================================================================================================
+ENHANCED STATISTICAL PERFORMANCE SUMMARY
+Thread Variant: 3 | Iterations per test: 5
+====================================================================================================
+Rank Database                  Ops/sec   ±StdDev      CV%  Latency  Quality     95% CI     Reliable
+----------------------------------------------------------------------------------------------------
+#1  Valkey                  15222      208    1.4%  0.065ms 🟢excellent 14,964-15,480      ✅
+#2  KeyDB                   13423      132    1.0%  0.074ms 🟢excellent 13,258-13,587      ✅
+#3  Valkey (TLS)            11451      193    1.7%  0.086ms 🟢excellent 11,212-11,690      ✅
+#4  Dragonfly               10914       81    0.7%  0.091ms 🟢excellent 10,813-11,015      ✅
+#5  KeyDB (TLS)             10656       93    0.9%  0.093ms 🟢excellent 10,541-10,772      ✅
+#6  Redis                   10309      140    1.4%  0.096ms 🟢excellent 10,136-10,483      ✅
+#7  Dragonfly (TLS)          8676      113    1.3%  0.114ms 🟢excellent  8,536-8,815      ✅
+#8  Redis (TLS)              8204       81    1.0%  0.121ms 🟢excellent  8,104-8,304      ✅
+====================================================================================================
+Quick Insights:
+- Reliable measurements: 8/8
+- 🏆 Best: Valkey - 15,222 ops/sec
+- 📊 Average precision: 1.2% CV
+
+================================================================================
+WORDPRESS PERFORMANCE ANALYSIS
+================================================================================
+Redis                | Light pages:   1031/sec | Heavy pages:    206/sec
+Redis (TLS)          | Light pages:    820/sec | Heavy pages:    164/sec
+KeyDB                | Light pages:   1342/sec | Heavy pages:    268/sec
+KeyDB (TLS)          | Light pages:   1066/sec | Heavy pages:    213/sec
+Dragonfly            | Light pages:   1091/sec | Heavy pages:    218/sec
+Dragonfly (TLS)      | Light pages:    868/sec | Heavy pages:    174/sec
+Valkey               | Light pages:   1522/sec | Heavy pages:    304/sec
+Valkey (TLS)         | Light pages:   1145/sec | Heavy pages:    229/sec
+
+WordPress Cache Recommendations:
+- 🏆 Best performer: Valkey
+- 📊 Estimated capacity: 507 concurrent users (30 cache ops/user/sec)
+- 💡 For production WordPress, consider read/write ratios: 90/10 for cached sites, 70/30 for dynamic sites
+================================================================================
+
+============================================================
+TLS vs NON-TLS PERFORMANCE COMPARISON
+Thread Variant: 3
+============================================================
+Redis      | Non-TLS:    10309±140  | TLS:     8204±81   | Impact: +20.4% *
+KeyDB      | Non-TLS:    13423±132  | TLS:    10656±93   | Impact: +20.6% *
+Dragonfly  | Non-TLS:    10914±81   | TLS:     8676±113  | Impact: +20.5% *
+Valkey     | Non-TLS:    15222±208  | TLS:    11451±193  | Impact: +24.8% *
+------------------------------------------------------------
+* = Statistically significant difference (95% confidence)
+============================================================
+
+================================================================================
+STATISTICAL INSIGHTS
+Thread Variant: 3 | Iterations: 5
+================================================================================
+Measurement Quality Distribution:
+  🟢 Excellent :  8 tests (100.0%)
+
+Coefficient of Variation Analysis:
+  Average CV: 1.2% (lower is better)
+  Range: 0.7% - 1.7%
+  📊 Excellent measurement consistency across all tests
+
+Performance Analysis:
+  Performance range: 8204 - 15222 ops/sec (85.5% spread)
+  📈 Moderate performance differences between databases
+
+Statistical Recommendations:
+  📊 Consider increasing iterations to 13+ for better statistical confidence
+  ✅ High confidence in results - good statistical reliability
+================================================================================
+Enhanced WordPress Object Cache Test - Statistical Analysis
+=========================================================
+
+Checking system requirements...
+✅ PHP version: 8.4.29
+✅ Redis extension version: 6.3.0
+✅ All system requirements met
+
+Loading configuration from test_config.php...
+✅ Configuration loaded successfully from file
+
+============================================================
+ENHANCED WORDPRESS OBJECT CACHE TEST CONFIGURATION
+============================================================
+Test Parameters:
+  Duration per iteration: 10 seconds
+  Test iterations: 5
+  Iteration pause: 500ms
+  Operations per iteration: 100,000
+  Read/Write ratio: 70% / 30%
+
+Statistical Analysis:
+  Multi-run testing: Enabled
+  Raw data logging: Enabled
+  Quality assessment: Enabled (CV-based)
+  Confidence intervals: 95%
+
+Thread Configuration:
+  Thread variant: 3
+  redis_io_threads: 3 threads
+  keydb_server_threads: 3 threads
+  dragonfly_proactor_threads: 3 threads
+  valkey_io_threads: 3 threads
+
+Database Configuration:
+  Redis: 127.0.0.1:6379 (TLS: 6390) [IO: 3]
+  KeyDB: 127.0.0.1:6380 (TLS: 6391) [Server: 3]
+  Dragonfly: 127.0.0.1:6381 (TLS: 6392) [Proactor: 3]
+  Valkey: 127.0.0.1:6382 (TLS: 6393) [IO: 3]
+
+Test Environment:
+  PHP version: 8.4.29
+  Redis extension: Loaded
+  Redis extension version: 6.3.0
+  Output directory: ./benchmarklogs-3t
+  TLS testing: Enabled
+  Database flush: Enabled
+  Debug mode: Disabled
+============================================================
+
+Initializing WordPress Object Cache Test...
+
+Starting WordPress Object Cache Test...
+Timestamp: 2026-12-22 03:22:36 UTC
+Redis Extension Version: 6.3.0
+Enhanced Testing Configuration:
+- Iterations per test: 5
+- Iteration pause: 500ms
+- Statistical analysis: Enabled
+- Raw data logging: Enabled
+Thread Variant: 3
+Thread Configuration:
+  redis_io_threads: 3 threads
+  keydb_server_threads: 3 threads
+  dragonfly_proactor_threads: 3 threads
+  valkey_io_threads: 3 threads
+TLS Certificates: Found and validated
+
+Checking TLS readiness...
+  Redis: TLS port accessible ✓
+  KeyDB: TLS port accessible ✓
+  Dragonfly: TLS port accessible ✓
+  Valkey: TLS port accessible ✓
+
+TLS testing will be attempted for: Redis, KeyDB, Dragonfly, Valkey
+============================================================
+Testing Redis...
+  Configuration: IO Threads: 3
+  Running 5 iterations for Redis (non-TLS)...
+  Initial keys in database: 189702
+  Flushing database before test...
+  Database flushed in 64.53ms. Keys remaining: 0
+    Iteration 1/5... 10183 ops/sec, 0.097ms latency
+    Iteration 2/5... 10246 ops/sec, 0.097ms latency
+    Iteration 3/5... 10339 ops/sec, 0.096ms latency
+    Iteration 4/5... 10317 ops/sec, 0.096ms latency
+    Iteration 5/5... 10552 ops/sec, 0.094ms latency
+  Redis (non-TLS): 10327.51±139.81 ops/sec (CV: 1.4%), 0.096±0.001ms latency, Quality: excellent
+  Final keys in database: 189709
+🔐 Attempting TLS connection to Redis at 127.0.0.1:6390
+  Using custom port scheme: Redis=6390, KeyDB=6391, Dragonfly=6392, Valkey=6393
+  📡 Method 1: Using tls:// scheme with custom port 6390...
+  ✅ TLS connection successful with tls://localhost:6390
+  🧪 Testing basic command over TLS...
+  ✅ PING successful over TLS
+  Running 5 iterations for Redis (TLS)...
+  Initial keys in database: 160204
+  Flushing database before test...
+  Database flushed in 49.67ms. Keys remaining: 0
+    Iteration 1/5... 8067 ops/sec, 0.123ms latency
+    Iteration 2/5... 8114 ops/sec, 0.122ms latency
+    Iteration 3/5... 8190 ops/sec, 0.121ms latency
+    Iteration 4/5... 8128 ops/sec, 0.122ms latency
+    Iteration 5/5... 8057 ops/sec, 0.123ms latency
+  Redis (TLS): 8111.31±53.43 ops/sec (CV: 0.7%), 0.122±0.001ms latency, Quality: excellent
+  Final keys in database: 158452
+
+Testing KeyDB...
+  Configuration: Server Threads: 3
+  Running 5 iterations for KeyDB (non-TLS)...
+  Initial keys in database: 189740
+  Flushing database before test...
+  Database flushed in 103.29ms. Keys remaining: 0
+    Iteration 1/5... 13275 ops/sec, 0.075ms latency
+    Iteration 2/5... 13447 ops/sec, 0.074ms latency
+    Iteration 3/5... 13480 ops/sec, 0.073ms latency
+    Iteration 4/5... 13412 ops/sec, 0.074ms latency
+    Iteration 5/5... 13672 ops/sec, 0.072ms latency
+  KeyDB (non-TLS): 13457.01±142.96 ops/sec (CV: 1.1%), 0.074±0.001ms latency, Quality: excellent
+  Final keys in database: 189542
+🔐 Attempting TLS connection to KeyDB at 127.0.0.1:6391
+  Using custom port scheme: Redis=6390, KeyDB=6391, Dragonfly=6392, Valkey=6393
+  📡 Method 1: Using tls:// scheme with custom port 6391...
+  ✅ TLS connection successful with tls://localhost:6391
+  🧪 Testing basic command over TLS...
+  ✅ PING successful over TLS
+  Running 5 iterations for KeyDB (TLS)...
+  Initial keys in database: 189251
+  Flushing database before test...
+  Database flushed in 95.81ms. Keys remaining: 0
+    Iteration 1/5... 10553 ops/sec, 0.094ms latency
+    Iteration 2/5... 10593 ops/sec, 0.094ms latency
+    Iteration 3/5... 10682 ops/sec, 0.093ms latency
+    Iteration 4/5... 10702 ops/sec, 0.093ms latency
+    Iteration 5/5... 10801 ops/sec, 0.092ms latency
+  KeyDB (TLS): 10666.15±97.21 ops/sec (CV: 0.9%), 0.093±0.001ms latency, Quality: excellent
+  Final keys in database: 190170
+
+Testing Dragonfly...
+  Configuration: Proactor Threads: 3
+  Running 5 iterations for Dragonfly (non-TLS)...
+  Initial keys in database: 189466
+  Flushing database before test...
+  Database flushed in 24.03ms. Keys remaining: 0
+    Iteration 1/5... 10534 ops/sec, 0.094ms latency
+    Iteration 2/5... 10776 ops/sec, 0.092ms latency
+    Iteration 3/5... 10803 ops/sec, 0.092ms latency
+    Iteration 4/5... 10670 ops/sec, 0.093ms latency
+    Iteration 5/5... 10767 ops/sec, 0.092ms latency
+  Dragonfly (non-TLS): 10709.98±110.81 ops/sec (CV: 1.0%), 0.092±0.001ms latency, Quality: excellent
+  Final keys in database: 189938
+🔐 Attempting TLS connection to Dragonfly at 127.0.0.1:6392
+  Using custom port scheme: Redis=6390, KeyDB=6391, Dragonfly=6392, Valkey=6393
+  📡 Method 1: Using tls:// scheme with custom port 6392...
+  ✅ TLS connection successful with tls://localhost:6392
+  🔐 Authenticating to Dragonfly with password...
+  ✅ Authentication successful to Dragonfly
+  🧪 Testing basic command over TLS...
+  ✅ PING successful over TLS
+  Running 5 iterations for Dragonfly (TLS)...
+  Initial keys in database: 168718
+  Flushing database before test...
+  Database flushed in 22.45ms. Keys remaining: 0
+    Iteration 1/5... 8246 ops/sec, 0.120ms latency
+    Iteration 2/5... 8329 ops/sec, 0.119ms latency
+    Iteration 3/5... 8405 ops/sec, 0.118ms latency
+    Iteration 4/5... 8129 ops/sec, 0.122ms latency
+    Iteration 5/5... 8336 ops/sec, 0.119ms latency
+  Dragonfly (TLS): 8289.02±105.60 ops/sec (CV: 1.3%), 0.120±0.002ms latency, Quality: excellent
+  Final keys in database: 161577
+
+Testing Valkey...
+  Configuration: IO Threads: 3
+  Running 5 iterations for Valkey (non-TLS)...
+  Initial keys in database: 190182
+  Flushing database before test...
+  Database flushed in 0.09ms. Keys remaining: 0
+    Iteration 1/5... 15122 ops/sec, 0.065ms latency
+    Iteration 2/5... 15167 ops/sec, 0.065ms latency
+    Iteration 3/5... 15062 ops/sec, 0.066ms latency
+    Iteration 4/5... 15345 ops/sec, 0.064ms latency
+    Iteration 5/5... 15324 ops/sec, 0.065ms latency
+  Valkey (non-TLS): 15203.94±124.91 ops/sec (CV: 0.8%), 0.065±0.001ms latency, Quality: excellent
+  Final keys in database: 190002
+🔐 Attempting TLS connection to Valkey at 127.0.0.1:6393
+  Using custom port scheme: Redis=6390, KeyDB=6391, Dragonfly=6392, Valkey=6393
+  📡 Method 1: Using tls:// scheme with custom port 6393...
+  ✅ TLS connection successful with tls://localhost:6393
+  🧪 Testing basic command over TLS...
+  ✅ PING successful over TLS
+  Running 5 iterations for Valkey (TLS)...
+  Initial keys in database: 190724
+  Flushing database before test...
+  Database flushed in 0.11ms. Keys remaining: 0
+    Iteration 1/5... 11302 ops/sec, 0.088ms latency
+    Iteration 2/5... 11425 ops/sec, 0.087ms latency
+    Iteration 3/5... 11524 ops/sec, 0.086ms latency
+    Iteration 4/5... 11513 ops/sec, 0.086ms latency
+    Iteration 5/5... 11663 ops/sec, 0.085ms latency
+  Valkey (TLS): 11485.35±133.24 ops/sec (CV: 1.2%), 0.086±0.001ms latency, Quality: excellent
+  Final keys in database: 189926
+
+Enhanced results saved:
+  CSV: ./benchmarklogs-3t/wordpress_object_cache_test.csv
+  JSON: ./benchmarklogs-3t/wordpress_object_cache_test.json
+  Markdown: ./benchmarklogs-3t/wordpress_object_cache_test.md
+  Raw Data: ./benchmarklogs-3t/wordpress_object_cache_test_raw.json
+============================================================
+Enhanced test suite completed!
+Total execution time: 373.84 seconds
+Total tests run: 8
+Statistical iterations per test: 5
+Results saved to ./benchmarklogs-3t/
+
+====================================================================================================
+ENHANCED STATISTICAL PERFORMANCE SUMMARY
+Thread Variant: 3 | Iterations per test: 5
+====================================================================================================
+Rank Database                  Ops/sec   ±StdDev      CV%  Latency  Quality     95% CI     Reliable
+----------------------------------------------------------------------------------------------------
+#1  Valkey                  15204      125    0.8%  0.065ms 🟢excellent 15,049-15,359      ✅
+#2  KeyDB                   13457      143    1.1%  0.074ms 🟢excellent 13,280-13,634      ✅
+#3  Valkey (TLS)            11485      133    1.2%  0.086ms 🟢excellent 11,320-11,651      ✅
+#4  Dragonfly               10710      111    1.0%  0.092ms 🟢excellent 10,572-10,848      ✅
+#5  KeyDB (TLS)             10666       97    0.9%  0.093ms 🟢excellent 10,545-10,787      ✅
+#6  Redis                   10328      140    1.4%  0.096ms 🟢excellent 10,154-10,501      ✅
+#7  Dragonfly (TLS)          8289      106    1.3%  0.120ms 🟢excellent  8,158-8,420      ✅
+#8  Redis (TLS)              8111       53    0.7%  0.122ms 🟢excellent  8,045-8,178      ✅
+====================================================================================================
+Quick Insights:
+- Reliable measurements: 8/8
+- 🏆 Best: Valkey - 15,204 ops/sec
+- 📊 Average precision: 1.0% CV
+
+================================================================================
+WORDPRESS PERFORMANCE ANALYSIS
+================================================================================
+Redis                | Light pages:   1033/sec | Heavy pages:    207/sec
+Redis (TLS)          | Light pages:    811/sec | Heavy pages:    162/sec
+KeyDB                | Light pages:   1346/sec | Heavy pages:    269/sec
+KeyDB (TLS)          | Light pages:   1067/sec | Heavy pages:    213/sec
+Dragonfly            | Light pages:   1071/sec | Heavy pages:    214/sec
+Dragonfly (TLS)      | Light pages:    829/sec | Heavy pages:    166/sec
+Valkey               | Light pages:   1520/sec | Heavy pages:    304/sec
+Valkey (TLS)         | Light pages:   1149/sec | Heavy pages:    230/sec
+
+WordPress Cache Recommendations:
+- 🏆 Best performer: Valkey
+- 📊 Estimated capacity: 507 concurrent users (30 cache ops/user/sec)
+- 💡 For production WordPress, consider read/write ratios: 90/10 for cached sites, 70/30 for dynamic sites
+================================================================================
+
+============================================================
+TLS vs NON-TLS PERFORMANCE COMPARISON
+Thread Variant: 3
+============================================================
+Redis      | Non-TLS:    10328±140  | TLS:     8111±53   | Impact: +21.5% *
+KeyDB      | Non-TLS:    13457±143  | TLS:    10666±97   | Impact: +20.7% *
+Dragonfly  | Non-TLS:    10710±111  | TLS:     8289±106  | Impact: +22.6% *
+Valkey     | Non-TLS:    15204±125  | TLS:    11485±133  | Impact: +24.5% *
+------------------------------------------------------------
+* = Statistically significant difference (95% confidence)
+============================================================
+
+================================================================================
+STATISTICAL INSIGHTS
+Thread Variant: 3 | Iterations: 5
+================================================================================
+Measurement Quality Distribution:
+  🟢 Excellent :  8 tests (100.0%)
+
+Coefficient of Variation Analysis:
+  Average CV: 1.0% (lower is better)
+  Range: 0.7% - 1.4%
+  📊 Excellent measurement consistency across all tests
+
+Performance Analysis:
+  Performance range: 8111 - 15204 ops/sec (87.4% spread)
+  📈 Moderate performance differences between databases
+
+Statistical Recommendations:
+  📊 Consider increasing iterations to 13+ for better statistical confidence
+  ✅ High confidence in results - good statistical reliability
+================================================================================
+
+============================================================
+TEST SUITE COMPLETED SUCCESSFULLY!
+============================================================
+Total execution time: 373.86 seconds
+Statistical iterations per database: 5
+Results saved to: ./benchmarklogs-3t
+
+Generated files:
+  JSON results: 2 files
+  CSV exports: 1 files
+  Markdown reports: 43 files
+  📊 Raw data: Available
+
+🎉 Enhanced benchmarking with statistical analysis complete!
+📈 Results include confidence intervals and measurement quality indicators
+📊 Use the enhanced chart generator to visualize statistical analysis
+
