@@ -1,4 +1,4 @@
-FROM valkey/valkey:latest
+FROM valkey/valkey:9.2.2
 
 # Create directory for TLS certificates
 RUN mkdir -p /tls

@@ -1,4 +1,4 @@
-FROM docker.dragonflydb.io/dragonflydb/dragonfly:latest
+FROM docker.dragonflydb.io/dragonflydb/dragonfly:v2.2.1
 
 # Create directory for TLS certificates
 RUN mkdir -p /tls

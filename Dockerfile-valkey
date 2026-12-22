@@ -1,4 +1,4 @@
-FROM valkey/valkey:latest
+FROM valkey/valkey:9.2.2
 
 # Copy the Valkey configuration file
 COPY valkey.conf /usr/local/etc/valkey/valkey.conf
